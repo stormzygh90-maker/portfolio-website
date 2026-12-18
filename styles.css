@@ -1,0 +1,455 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #09090b;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* =========================================
+   2. HEADER & NAVIGATION BAR
+   ========================================= */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e4e4e7;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 24px;
+}
+
+.brand {
+  font-weight: bold;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  font-size: 14px;
+  color: #52525b;
+  display: inline-block;
+  transition: transform 0.15s ease-out, color 0.15s;
+}
+
+nav a:hover {
+  transform: scale(1.25);
+  color: #09090b;
+}
+
+nav a[aria-current="page"] {
+  color: #09090b;
+  font-weight: bold;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-btn,
+.menu-btn {
+  border: 1px solid #e4e4e7;
+  background-color: #f4f4f5;
+  color: #09090b;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.menu-btn {
+  display: none;
+}
+
+.mobile-nav {
+  display: none;
+  border-top: 1px solid #e4e4e7;
+  padding: 12px 24px;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mobile-nav.open {
+  display: flex;
+}
+
+/* =========================================
+   3. PAGE SECTIONS & HEADINGS
+   ========================================= */
+main {
+  flex: 1;
+}
+
+.page {
+  display: none;
+  padding: 64px 0;
+  border-bottom: 1px solid #e4e4e7;
+}
+
+.page.active {
+  display: block;
+}
+
+.kicker {
+  font-size: 12px;
+  font-weight: bold;
+  color: #b45309;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 44px;
+  line-height: 1.15;
+}
+
+.lead {
+  margin-top: 16px;
+  max-width: 640px;
+  color: #52525b;
+  font-size: 17px;
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 28px;
+  background-color: #f2b705;
+  color: #050505;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 12px 22px;
+  border-radius: 8px;
+}
+
+/* =========================================
+   4. HOME PAGE ABOUT SECTION
+   ========================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid #e4e4e7;
+}
+
+.about-table {
+  border-top: 1px solid #e4e4e7;
+}
+
+.about-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #e4e4e7;
+  font-size: 14px;
+  gap: 12px;
+}
+
+.about-row span:first-child {
+  color: #52525b;
+}
+
+.about-copy p {
+  color: #52525b;
+  margin-bottom: 14px;
+}
+
+/* =========================================
+   5. PROJECTS PAGE & CARDS
+   ========================================= */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.filter-btn {
+  border: 1px solid #e4e4e7;
+  background-color: #f4f4f5;
+  color: #52525b;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background-color: #f2b705;
+  color: #050505;
+  border-color: #f2b705;
+  font-weight: bold;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.card {
+  border: 1px solid #e4e4e7;
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.card-meta {
+  font-size: 12px;
+  color: #52525b;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.card h2 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.card-sub {
+  font-size: 14px;
+  color: #b45309;
+  margin-bottom: 12px;
+}
+
+.card-sum {
+  font-size: 15px;
+  color: #52525b;
+  margin-bottom: 14px;
+}
+
+.card-list {
+  padding-left: 18px;
+  font-size: 14px;
+  color: #52525b;
+}
+
+.card-list li {
+  margin-bottom: 6px;
+}
+
+/* =========================================
+   6. CAPABILITIES PAGE
+   ========================================= */
+.cap-list {
+  border-top: 1px solid #e4e4e7;
+  margin-top: 24px;
+}
+
+.cap-item {
+  border-bottom: 1px solid #e4e4e7;
+  padding: 20px 0;
+}
+
+.cap-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.cap-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cap-num {
+  color: #b45309;
+  font-style: italic;
+  font-weight: bold;
+}
+
+.cap-tools {
+  font-size: 12px;
+  color: #52525b;
+}
+
+.cap-desc {
+  margin-top: 8px;
+  color: #52525b;
+  font-size: 15px;
+  max-width: 720px;
+}
+
+/* =========================================
+   7. CONTACT FORM & FOOTER
+   ========================================= */
+form {
+  max-width: 600px;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  color: #52525b;
+  margin-bottom: 6px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e4e4e7;
+  background-color: #f4f4f5;
+  color: #09090b;
+  font-size: 14px;
+}
+
+.submit-btn {
+  align-self: flex-start;
+  border: none;
+  background-color: #f2b705;
+  color: #050505;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+footer {
+  padding: 32px 0;
+  font-size: 13px;
+  color: #52525b;
+}
+
+.foot-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* =========================================
+   8. DARK MODE OVERRIDES
+   (Applies when <html class="dark"> is active)
+   ========================================= */
+html.dark body,
+html.dark header {
+  background-color: #050505;
+  color: #f4f4f5;
+}
+
+html.dark header,
+html.dark .mobile-nav,
+html.dark .page,
+html.dark .about-grid,
+html.dark .about-table,
+html.dark .about-row,
+html.dark .card,
+html.dark .cap-list,
+html.dark .cap-item {
+  border-color: #27272a;
+}
+
+html.dark .card {
+  background-color: #0c0c0f;
+}
+
+html.dark .theme-btn,
+html.dark .menu-btn,
+html.dark .filter-btn,
+html.dark input,
+html.dark textarea {
+  background-color: #08080a;
+  color: #f4f4f5;
+  border-color: #27272a;
+}
+
+html.dark .filter-btn.active {
+  background-color: #f2b705;
+  color: #050505;
+  border-color: #f2b705;
+}
+
+html.dark nav a,
+html.dark .lead,
+html.dark .about-row span:first-child,
+html.dark .about-copy p,
+html.dark .filter-btn,
+html.dark .card-meta,
+html.dark .card-sum,
+html.dark .card-list,
+html.dark .cap-tools,
+html.dark .cap-desc,
+html.dark label,
+html.dark footer {
+  color: #a1a1aa;
+}
+
+html.dark nav a:hover,
+html.dark nav a[aria-current="page"] {
+  color: #f4f4f5;
+}
+
+html.dark .kicker,
+html.dark .card-sub,
+html.dark .cap-num {
+  color: #f2b705;
+}
+
+/* =========================================
+   9. MOBILE & TABLET RESPONSIVENESS
+   ========================================= */
+@media (max-width: 768px) {
+  .about-grid,
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  nav {
+    display: none;
+  }
+
+  .menu-btn {
+    display: inline-block;
+  }
+}
